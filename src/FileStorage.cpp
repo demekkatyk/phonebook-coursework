@@ -129,3 +129,13 @@ void FileStorage::removeContact(int id) {
 std::vector<Contact> FileStorage::getAll() const {
     return contacts;
 }
+
+void FileStorage::updateContact(const Contact& contact) {
+    for (auto& c : contacts) {
+        if (c.id == contact.id) {
+            c = contact;
+            save();
+            return;
+        }
+    }
+}
