@@ -1,15 +1,20 @@
 #pragma once
 #include "Contact.h"
+#include "IStorage.h"
 #include <vector>
 #include <string>
-class FileStorage {
+
+class FileStorage : public IStorage {
 public:
-    FileStorage(const std::string& filename);
-    void load();
-    void save();
-    void addContact(const Contact& c);
-    void removeContact(int id);
-    std::vector<Contact> getAll() const;
+    explicit FileStorage(const std::string& filename);
+
+    void load() override;
+    void save() override;
+    void addContact(const Contact& c) override;
+    void removeContact(int id) override;
+    void updateContact(const Contact& c) override;
+    std::vector<Contact> getAll() const override;
+
 private:
     std::string filename;
     std::vector<Contact> contacts;
